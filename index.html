@@ -119,7 +119,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 .s{width:1080px!important;height:1080px!important}.frame{aspect-ratio:1/1!important}
 .row.sq{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* === МЕМЫ (v7) === */
+/* === МЕМЫ (v9) === */
 .meme{position:absolute;overflow:hidden;border-radius:22px;background:#111;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);z-index:2}
 .lt .meme{box-shadow:0 24px 50px rgba(60,40,20,.28),0 0 0 1px rgba(0,0,0,.05)}
 .meme video{display:block;width:100%;height:100%;object-fit:cover}
@@ -136,9 +136,25 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 .pthumb b{position:absolute;left:6px;top:6px;border-radius:8px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:grid;place-items:center;font-weight:700}
 .pthumb.hot b{background:linear-gradient(160deg,#ffb347,#e66400);color:#1a0a00}
 
-/* === v7: анимация дозированно === */
+/* === v9: анимация дозированно === */
 .still,.still *{transition:none!important}
 .still [style*="floaty"]{animation:none!important}
+
+/* === v9: календарь как настоящее приложение (iOS, тёмная тема) === */
+.cal-app{background:#1c1c1e;border-radius:30px;border:1px solid rgba(255,255,255,.09);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 80px rgba(255,130,0,.12);font-family:-apple-system,'SF Pro Text','Inter Tight',system-ui,sans-serif;color:#fff;overflow:hidden}
+.cal-top{display:flex;justify-content:space-between;align-items:center;color:var(--hi);font-size:16px;font-weight:500}
+.cal-top svg{display:block}
+.cal-m{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
+.cal-wd{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;color:#8e8e93;text-align:center;margin-bottom:4px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr)}
+.cd{border-top:1px solid rgba(255,255,255,.1);padding:4px 2px 0;overflow:hidden;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cd b{font-size:13px;font-weight:600;text-align:center;line-height:22px;height:22px;width:22px;margin:0 auto;border-radius:50%}
+.cd b.td{background:var(--hi);color:#140800}
+.cd.past b{color:#5a5a5e}.cd.oth b{color:#8e8e93}
+.ch{display:block;font-style:normal;font-size:9.5px;font-weight:600;line-height:14px;padding:0 4px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:clip;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.ch.c0{background:rgba(255,157,0,.9);color:#1a0a00}.ch.c1{background:rgba(255,193,77,.85);color:#1a0a00}.ch.c2{background:rgba(230,100,0,.95);color:#fff}
+.in .ch{opacity:1;transform:none}
+.cal-f{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.1);padding-top:10px;margin-top:6px}
 </style></head><body>
 <h1 class="page-h" style="margin-bottom:24px">Пекарня · типы слайдов <span style="color:#666;font-weight:600">· 1080×1080</span></h1>
 <div class="row sq">
@@ -153,11 +169,12 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
   <span class="ln"><span class="serif" style="font-size:74px;color:#d6d6d6;transition-delay:.2s">без демпинга</span></span></h1>
  <p class="body rv" style="position:absolute;left:80px;top:430px;width:560px;transition-delay:.4s">Как мастеру заполнить запись вперёд и не снижать цену</p>
  <div class="mono rv" style="position:absolute;left:80px;bottom:72px;color:#777;transition-delay:.5s">Алексей Земиров</div>
- <div class="glass sc" style="position:absolute;right:80px;top:540px;width:560px;height:460px;padding:26px 28px;transition-delay:.2s">
-  <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:#bbb">Запись · дек — янв</span><span class="mono" style="color:var(--hi)">● онлайн</span></div>
-  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px;font-family:var(--mono);font-size:11px;color:#666;text-align:center"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
-  <div id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px"></div>
-  <div style="display:flex;justify-content:space-between;margin-top:14px;align-items:baseline"><span class="mono" style="color:#888">свободных окон</span><span style="font-size:36px;font-weight:700;letter-spacing:-.03em"><span class="count" data-from="48" data-to="0">0</span></span></div>
+ <div class="cal-app sc" style="position:absolute;right:80px;top:520px;width:560px;height:480px;padding:18px 16px 14px;transition-delay:.2s">
+  <div class="cal-top"><span>‹ 2026</span><svg width="44" height="18" viewBox="0 0 44 18"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M36 2v14M29 9h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div class="cal-m" style="font-size:28px">Декабрь</div>
+  <div class="cal-wd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+  <div id="cal" class="cal-g"></div>
+  <div class="cal-f"><span class="mono" style="color:#8e8e93;font-size:12px">свободных окон до февраля</span><span style="font-size:30px;font-weight:700;letter-spacing:-.03em;font-family:var(--sans)"><span class="count" data-from="48" data-to="0">0</span></span></div>
  </div>
  <div class="grain"></div>
 </div></div><div class="cap"><b>01 · Титул</b></div></div>
@@ -376,7 +393,13 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
  document.querySelectorAll('.s').forEach(walk);
 })();
 /* 2. Календарь на титуле */
-(function(){const c=document.getElementById('cal');for(let i=0;i<56;i++){const d=document.createElement('div');d.className='cell'+(i<48?' on':'');d.style.cssText='height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);transition-delay:'+(0.6+i*0.035)+'s';if(i>=48)d.style.opacity=.25;c.appendChild(d)}})();
+[['cal',62],['cal2',54]].forEach(([id,rh])=>{const c=document.getElementById(id);if(!c)return;
+const ev=['Рукав','Эскиз','Тату','Сеанс','Флеш','Коррекция','Консульт','Предплата'],tm=['11:00','12:30','14:00','16:00','18:30'];let k=0;
+for(let i=0;i<35;i++){const day=i===0?30:(i<=31?i:i-31),past=i<1,oth=i===0||i>31,td=i===1;
+const d=document.createElement('div');d.className='cd'+(past?' past':'')+(oth?' oth':'');d.style.height=rh+'px';
+let h='<b'+(td?' class="td"':'')+'>'+day+'</b>';
+if(!past){const n=(i%4===2)?1:2;for(let j=0;j<n;j++){h+='<i class="ch c'+((i+j)%3)+'" style="transition-delay:'+(0.55+k*0.035).toFixed(2)+'s">'+tm[(i+j*2)%tm.length]+' '+ev[(i*3+j)%ev.length]+'</i>';k++}}
+d.innerHTML=h;c.appendChild(d)}});
 /* 3. Отрисовка Rough.js */
 function sketch(){document.querySelectorAll('svg.rough').forEach(svg=>{svg.innerHTML='';const rc=rough.svg(svg);const sl=svg.closest('.s');
  const box=el=>{let x=0,y=0,e=el;while(e&&e!==sl){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight,cx:x+el.offsetWidth/2,cy:y+el.offsetHeight/2}};

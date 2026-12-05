@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Пекарня — типы слайдов (квадрат 1080×1080)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="assets/rough.js"></script>
+<style>
+:root{--ink:#050505;--paper:#f4f2ef;--paper2:#ebe6df;--or:#e66400;--hi:#ff9d00;--sans:'Inter Tight',Inter,system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hand:'Caveat',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#141414;color:#ddd;font-family:var(--sans);padding:48px 40px 80px}
+.page-h{font-size:34px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.lead{color:#9a9a9a;margin:10px 0 30px;max-width:1000px;line-height:1.55;font-size:15px}
+.lead b{color:#fff;font-weight:600}
+h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rule{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.5;color:#bbb}
+.rule b{color:#fff;display:block;font-size:14.5px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.frame{aspect-ratio:16/9;overflow:hidden;border-radius:10px;position:relative;container-type:inline-size;cursor:pointer}
+.s{position:absolute;inset:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(calc(100cqw / 1280px));overflow:hidden;font-family:var(--sans)}
+.cap{font-size:12px;color:#777;margin-top:6px;font-family:var(--mono)}
+.cap b{color:#ccc;font-weight:500}
+
+/* ===== ТОКЕНЫ СЛАЙДА ===== */
+.dk{background:radial-gradient(120% 100% at 75% -10%,#1f140a 0%,#0a0a0a 45%,#050505 100%);color:#fff}
+.lt{background:var(--paper);color:#0b0b0b}
+.lbl{position:absolute;top:56px;font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+.lt .lbl{color:#8f877d}
+.lbl.l{left:80px}.lbl.r{right:80px}
+.h1{font-size:80px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.h2{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.h3{font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.body{font-size:24px;line-height:1.45;color:#a3a3a3}
+.lt .body{color:#5e5850}
+.mono{font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.hand{font-family:var(--hand);font-weight:700}
+.grad{background:linear-gradient(95deg,#ffc14d 0%,var(--hi) 35%,var(--or) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dim{color:rgba(255,255,255,.42)}
+.h1,.h2,.h3{text-wrap:balance}
+.s *{hyphens:none;word-break:keep-all}
+
+/* свет и стекло */
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,157,0,.5),rgba(230,100,0,.2) 32%,transparent 64%);filter:blur(8px);pointer-events:none}
+.beam{position:absolute;inset:-30%;background:conic-gradient(from 196deg at 82% 0%,transparent 0deg,rgba(255,157,0,.18) 14deg,transparent 34deg);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.14);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px rgba(0,0,0,.45);backdrop-filter:blur(22px)}
+.glass.hot{border-color:rgba(255,157,0,.5);background:linear-gradient(160deg,rgba(255,157,0,.2),rgba(255,157,0,.04));box-shadow:0 0 90px rgba(255,130,0,.22),inset 0 1px 0 rgba(255,255,255,.25)}
+.card-lt{background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 50px rgba(60,40,20,.1)}
+.mark{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 88%/0% 36%;transition:background-size 1.1s .5s cubic-bezier(.6,0,.2,1)}
+.in .mark{background-size:100% 36%}
+.strike{position:relative}
+.strike:after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:3px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.in .strike:after{transform:scaleX(1)}
+.cross{position:absolute;width:18px;height:18px}
+.cross:before,.cross:after{content:"";position:absolute;background:rgba(255,255,255,.3)}
+.cross:before{left:8px;top:0;width:1px;height:18px}.cross:after{top:8px;left:0;height:1px;width:18px}
+
+/* переписка как в мессенджере */
+.chat{position:absolute;border-radius:26px;overflow:hidden;background:#e7e0d6;box-shadow:0 24px 50px rgba(60,40,20,.14),0 0 0 1px rgba(0,0,0,.04)}
+.chat:before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.5),transparent 40%),radial-gradient(circle at 80% 80%,rgba(255,200,140,.25),transparent 45%)}
+.chat-h{position:relative;display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(255,255,255,.92);border-bottom:1px solid rgba(0,0,0,.06)}
+.chat-h img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.chat-h b{display:block;font-size:17px}.chat-h i{font-style:normal;font-size:13px;color:#8f877d}
+.chat-tag{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.chat-tag.bad{background:#f6ded3;color:#b4380a}.chat-tag.good{background:#ffe2bf;color:#b35100}
+.chat-b{position:relative;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:300px;font-size:19px;line-height:1.35;padding:10px 14px 8px;border-radius:18px;box-shadow:0 1px 1px rgba(0,0,0,.08);position:relative}
+.msg s{text-decoration:none;display:block;text-align:right;font-size:11px;color:#9a9188;margin-top:2px;font-family:var(--sans)}
+.msg.in{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
+.msg.out{align-self:flex-end;background:linear-gradient(160deg,#ffd29a,#ffbf73);border-bottom-right-radius:5px;color:#2a1600}
+.msg.out s{color:#9b5a14}
+.sys{align-self:center;font-size:13px;color:#7d756b;background:rgba(255,255,255,.6);padding:5px 12px;border-radius:999px;margin-top:6px}
+.dk .chat{background:rgba(255,255,255,.05)}.dk .chat-h{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.08)}.dk .chat-h i{color:#888}
+.dk .msg.in{background:rgba(255,255,255,.12);color:#fff}
+.anno{position:absolute;z-index:4;white-space:nowrap}
+/* пуш-уведомления */
+.push{position:absolute;display:flex;gap:14px;align-items:center;width:440px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px);box-shadow:0 20px 40px rgba(60,40,20,.14),0 0 0 1px rgba(0,0,0,.04)}
+.push img,.push .ava{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.ava{display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.push b{display:block;font-size:16px}.push span{font-size:17px;color:#3a332c}
+.push i{position:absolute;right:16px;top:14px;font-style:normal;font-size:12px;color:#9a9188}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#ffb347,#e66400);transform-origin:left;transform:scaleX(0);transition:transform 1.2s .3s}
+.in .prog{transform:scaleX(var(--p))}
+.tabs{display:flex;gap:8px}
+.tab{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.12);color:#8f877d}
+.tab.on{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
+.tab.on:before{content:"● ";color:var(--hi)}
+.dk .tab{border-color:rgba(255,255,255,.14);color:#888}.dk .tab.on{background:#fff;color:#000}
+@keyframes up{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-290px) scale(1.2);opacity:0}}
+.emo{position:absolute;bottom:-40px;font-size:40px;opacity:0}
+.in .emo{animation:up 3.6s ease-out infinite}
+
+.chk{display:flex;gap:18px;align-items:center;padding:20px 24px;font-size:22px;font-weight:500}
+.chk i{flex:none;width:34px;height:34px;border-radius:10px;border:2px solid #d5cdc2;position:relative;transition:background .3s,border-color .3s}
+.chk i:after{content:"";position:absolute;left:10px;top:4px;width:9px;height:17px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .3s inherit}
+.in .chk i{background:linear-gradient(160deg,#ffb347,#e66400);border-color:transparent}
+.in .chk i:after{transform:rotate(45deg) scale(1)}
+/* анимации */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.in .rv{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:inline-block;transform:translateY(105%);transition:transform .95s cubic-bezier(.2,.8,.1,1)}
+.in .ln>span{transform:none}
+.sc{opacity:0;transform:scale(.9);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.1,1)}
+.in .sc{opacity:1;transform:none}
+.draw{stroke-dasharray:var(--len,1600);stroke-dashoffset:var(--len,1600);transition:stroke-dashoffset 2s .3s cubic-bezier(.4,.1,.2,1)}
+.in .draw{stroke-dashoffset:0}
+.barx{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.1,1)}
+.in .barx{transform:none}
+.cell{transition:background .35s,box-shadow .35s,border-color .35s}
+.in .cell.on{background:linear-gradient(160deg,#ffb347,#e66400);border-color:transparent;box-shadow:0 0 18px rgba(255,130,0,.45)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,157,0,.55)}100%{box-shadow:0 0 0 22px rgba(255,157,0,0)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes caret{50%{opacity:0}}
+.typing{display:inline-block;overflow:hidden;white-space:nowrap;width:0;vertical-align:bottom;transition:width 1.2s steps(14)}
+.in .typing{width:var(--w)}
+.s{width:1080px!important;height:1080px!important}.frame{aspect-ratio:1/1!important}
+.row.sq{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* === МЕМЫ (v6) === */
+.meme{position:absolute;overflow:hidden;border-radius:22px;background:#111;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);z-index:2}
+.lt .meme{box-shadow:0 24px 50px rgba(60,40,20,.28),0 0 0 1px rgba(0,0,0,.05)}
+.meme video{display:block;width:100%;height:100%;object-fit:cover}
+.meme.round{border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.1),0 20px 40px rgba(0,0,0,.5)}
+.mcap{position:absolute;left:12px;bottom:12px;background:rgba(10,10,10,.72);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.mtpl{position:absolute;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:2}
+.mtpl .top{color:#0b0b0b;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.mtpl video{display:block;width:100%;object-fit:cover}
+.react{position:absolute;display:flex;gap:10px}
+.react span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 14px;font-size:20px;backdrop-filter:blur(10px)}
+.react span b{font-weight:600;margin-left:6px;font-size:15px;color:#ddd;font-family:var(--mono)}
+.pthumb{position:relative;flex:none;overflow:hidden;border-radius:12px}
+.pthumb video{display:block;width:100%;height:100%;object-fit:cover}
+.pthumb b{position:absolute;left:6px;top:6px;border-radius:8px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:grid;place-items:center;font-weight:700}
+.pthumb.hot b{background:linear-gradient(160deg,#ffb347,#e66400);color:#1a0a00}
+</style></head><body>
+<h1 class="page-h" style="margin-bottom:24px">Пекарня · типы слайдов <span style="color:#666;font-weight:600">· квадрат 1080×1080</span></h1>
+<div style="display:flex;gap:8px;margin:-8px 0 26px"><a href="index.html" style="text-decoration:none;font:600 14px var(--sans,Inter Tight),sans-serif;padding:9px 16px;border-radius:999px;background:#222;color:#ccc;border:1px solid #333">16:9 · презентация</a><a href="kvadrat.html" style="text-decoration:none;font:600 14px var(--sans,Inter Tight),sans-serif;padding:9px 16px;border-radius:999px;background:#ff9d00;color:#140800">1080×1080 · квадрат</a></div>
+<div class="row sq">
+
+<!-- 1 ТИТУЛ -->
+<div><div class="frame"><div class="s dk">
+ <div class="beam"></div><div class="glow" style="width:900px;height:900px;right:-380px;top:-480px"></div>
+ <div class="lbl l rv"><span style="color:var(--hi)">●</span> Пекарня · эфир 03</div><div class="lbl r rv">15.12.2026</div>
+ <h1 class="h1" style="position:absolute;left:80px;top:150px;width:700px">
+  <span class="ln"><span>Запись</span></span>
+  <span class="ln"><span class="grad" style="transition-delay:.1s">на 2 месяца</span></span>
+  <span class="ln"><span class="serif" style="font-size:74px;color:#d6d6d6;transition-delay:.2s">без демпинга</span></span></h1>
+ <p class="body rv" style="position:absolute;left:80px;top:430px;width:560px;transition-delay:.4s">Как мастеру заполнить запись вперёд и не снижать цену</p>
+ <div class="mono rv" style="position:absolute;left:80px;bottom:72px;color:#777;transition-delay:.5s">Алексей Земиров</div>
+ <div class="glass sc" style="position:absolute;right:80px;top:540px;width:560px;height:460px;padding:26px 28px;transition-delay:.2s">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:#bbb">Запись · дек — янв</span><span class="mono" style="color:var(--hi)">● онлайн</span></div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px;font-family:var(--mono);font-size:11px;color:#666;text-align:center"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+  <div id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px"></div>
+  <div style="display:flex;justify-content:space-between;margin-top:14px;align-items:baseline"><span class="mono" style="color:#888">свободных окон</span><span style="font-size:36px;font-weight:700;letter-spacing:-.03em"><span class="count" data-from="48" data-to="0">0</span></span></div>
+ </div>
+ <div class="grain"></div>
+</div></div><div class="cap"><b>01 · Титул</b></div></div>
+
+<!-- 2 ЦИФРА -->
+<div><div class="frame"><div class="s dk">
+ <div class="glow" style="width:800px;height:800px;right:-300px;top:-420px"></div>
+ <div class="lbl l rv">Кейс · Карина, Петергоф</div><div class="lbl r rv">07 / 24</div>
+ <div class="h3 rv" style="position:absolute;left:80px;top:130px;color:#bbb">Доход в месяц</div>
+ <div style="position:absolute;left:76px;top:170px;font-size:170px;font-weight:700;letter-spacing:-.06em;line-height:1"><span class="grad"><span class="count" data-from="150" data-to="300">300</span>к+</span></div>
+ <div class="rv" style="position:absolute;left:80px;top:360px;transition-delay:.3s"><span class="serif" style="font-size:44px;color:#cfcfcf">было 150 000 ₽</span></div>
+ <p class="body rv" style="position:absolute;left:80px;top:440px;width:880px;transition-delay:.45s">За последние 8 месяцев только один ушёл ниже 300к. Средний чек — с 9к до 13к.</p>
+ <div class="glass sc" style="position:absolute;left:80px;right:80px;top:560px;height:440px;padding:28px 30px;transition-delay:.15s">
+  <div class="mono" style="color:#999">Доход, ₽ / мес</div>
+  <svg viewBox="0 0 860 320" width="860" height="320" style="margin-top:14px;overflow:visible">
+   <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="60" x2="860" y2="60"/><line x1="0" y1="160" x2="860" y2="160"/><line x1="0" y1="260" x2="860" y2="260"/></g>
+   <text x="0" y="52" fill="#666" font-family="JetBrains Mono" font-size="12">300к</text><text x="0" y="252" fill="#666" font-family="JetBrains Mono" font-size="12">150к</text>
+   <path d="M0 262 C 100 250, 150 230, 220 250 S 360 240, 430 180 S 590 70, 680 60 S 800 54, 850 50 L850 320 L0 320Z" fill="url(#fa)" class="sc" style="transition-delay:1.6s"/>
+   <path class="draw" style="--len:1100" d="M0 262 C 100 250, 150 230, 220 250 S 360 240, 430 180 S 590 70, 680 60 S 800 54, 850 50" fill="none" stroke="url(#la)" stroke-width="4" stroke-linecap="round"/>
+   <defs><linearGradient id="la"><stop offset="0" stop-color="#F8CBA4"/><stop offset="1" stop-color="#E8590C"/></linearGradient><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,140,0,.28)"/><stop offset="1" stop-color="rgba(255,140,0,0)"/></linearGradient></defs>
+   <circle cx="850" cy="50" r="8" fill="#E8590C" class="sc" style="transition-delay:2.1s"/>
+   <text x="0" y="310" fill="#666" font-family="JetBrains Mono" font-size="12">ДО ПЕКАРНИ</text><text x="780" y="310" fill="#666" font-family="JetBrains Mono" font-size="12">СЕЙЧАС</text>
+  </svg>
+ </div>
+</div></div><div class="cap"><b>02 · Цифра + график</b></div></div>
+
+<!-- 3 ГЛАВНАЯ МЫСЛЬ -->
+<div><div class="frame"><div class="s lt">
+ <div class="lbl l rv">Главная мысль</div>
+ <img src="assets/lekha.jpg" class="sc" style="position:absolute;right:0;bottom:0;width:600px;height:684px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 22%);mask-composite:intersect;transform-origin:right bottom">
+ <div class="sc" style="position:absolute;right:60px;top:690px;background:#0b0b0b;color:#fff;font-size:17px;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.2);transition-delay:.9s;--r:4deg;animation:floaty 5s 2s ease-in-out infinite"><span style="color:var(--hi)">●</span> 9 лет в нише</div>
+ <div class="serif sc" style="position:absolute;left:72px;top:100px;font-size:150px;line-height:.8;color:var(--or)">“</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:200px;width:820px;font-weight:700"><span class="ln"><span>Клиенты уходят не к тем, кто дешевле,</span></span><span class="ln"><span style="transition-delay:.1s">а к тем, кто <span class="mark">понятнее</span></span></span></h2>
+ <div class="mono rv" style="position:absolute;left:80px;bottom:80px;color:#8f877d;transition-delay:.5s"><span style="color:var(--or)">—</span> Алексей Земиров</div>
+</div></div><div class="cap"><b>03 · Главная мысль (светлый)</b> · текст цитаты — пример</div></div>
+
+<!-- 4 ВОРОНКА -->
+<div><div class="frame"><div class="s dk">
+ <div class="glow" style="width:700px;height:700px;left:200px;top:-480px;opacity:.6"></div>
+ <div class="lbl l rv">Механика записи</div><div class="lbl r rv">12 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:120px"><span class="ln"><span>Где теряется запись</span></span></h2>
+ <p class="body rv" style="position:absolute;left:80px;top:196px;transition-delay:.15s">Путь клиента от просмотра до записи</p>
+ <div style="position:absolute;left:80px;right:80px;top:290px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="glass rv" style="padding:30px;height:340px;transition-delay:.3s"><div class="mono" style="color:#888">01 · Просмотры</div><div style="font-size:72px;font-weight:700;letter-spacing:-.04em;margin-top:30px"><span class="count" data-from="0" data-to="10000">10 000</span></div><div class="barx" style="margin-top:44px;height:12px;border-radius:9px;background:rgba(255,255,255,.35);width:100%"></div><div style="color:#888;font-size:20px;margin-top:16px">рилсы, сторис</div></div>
+  <div class="glass rv" style="padding:30px;height:340px;transition-delay:.5s"><div class="mono" style="color:#888">02 · Сообщения</div><div style="font-size:72px;font-weight:700;letter-spacing:-.04em;margin-top:30px"><span class="count" data-from="0" data-to="300">300</span></div><div class="barx" style="margin-top:44px;height:12px;border-radius:9px;background:rgba(255,255,255,.35);width:62%;transition-delay:.2s"></div><div style="color:#888;font-size:20px;margin-top:16px">«сколько стоит?»</div></div>
+  <div class="glass rv" style="padding:30px;height:340px;transition-delay:.7s"><div class="mono" style="color:#888">03 · Диалоги</div><div style="font-size:72px;font-weight:700;letter-spacing:-.04em;margin-top:30px"><span class="count" data-from="0" data-to="120">120</span></div><div class="barx" style="margin-top:44px;height:12px;border-radius:9px;background:rgba(255,255,255,.35);width:38%;transition-delay:.4s"></div><div style="color:#888;font-size:20px;margin-top:16px">ответили по скрипту</div></div>
+  <div class="glass hot rv" style="padding:30px;height:340px;transition-delay:.9s"><div class="mono" style="color:var(--hi)">04 · Записи</div><div style="font-size:72px;font-weight:700;letter-spacing:-.04em;margin-top:30px" class="grad"><span class="count" data-from="0" data-to="23">23</span></div><div class="barx" style="margin-top:44px;height:12px;border-radius:9px;background:linear-gradient(90deg,#ffb347,#e66400);width:19%;transition-delay:.6s;box-shadow:0 0 12px rgba(255,130,0,.6)"></div><div style="color:#ddd;font-size:20px;margin-top:16px">19% от диалогов</div></div>
+ </div>
+</div></div><div class="cap"><b>04 · Схема-воронка</b> · цифры для примера</div></div>
+
+<!-- 5 ПЕРЕПИСКА -->
+<div><div class="frame"><div class="s lt sketch">
+ <div class="lbl l rv">Разбор · переписка</div><div class="lbl r rv">14 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:100px;font-size:44px"><span class="ln"><span>Как ответить на «сколько стоит?»</span></span></h2>
+ <div class="chat rv" style="left:80px;top:180px;width:920px;height:300px;transition-delay:.1s">
+  <div class="chat-h"><img src="assets/client.jpg"><div><b>Анна</b><i>был(а) недавно</i></div><span class="chat-tag bad">так теряем</span></div>
+  <div class="chat-b">
+   <div class="msg in rv" style="transition-delay:.4s">Здравствуйте! Сколько стоит рукав?<s>12:04</s></div>
+   <div class="msg out rv" id="q-price" style="transition-delay:.7s">15 000 ₽<s>12:31 ✓✓</s></div>
+   <div class="sys rv" style="transition-delay:1s">Анна прочитала · ответа нет</div>
+  </div>
+ </div>
+ <div class="chat rv" style="left:80px;top:510px;width:920px;height:490px;transition-delay:.2s">
+  <div class="chat-h"><img src="assets/client.jpg"><div><b>Анна</b><i>в сети</i></div><span class="chat-tag good">так записываем</span></div>
+  <div class="chat-b">
+   <div class="msg in rv" style="transition-delay:.5s">Здравствуйте! Сколько стоит рукав?<s>12:04</s></div>
+   <div class="msg out rv" id="q-q" style="transition-delay:.8s;max-width:440px">Зависит от размера и&nbsp;деталей. Пришлите фото руки и&nbsp;референс — прикину эскиз и&nbsp;цену 🙌<s>12:06 ✓✓</s></div>
+   <div class="msg in rv" style="transition-delay:1.1s">Вот, держите 📷<s>12:09</s></div>
+   <div class="msg out rv" id="q-book" style="transition-delay:1.4s">Записала вас на 18 декабря, 14:00 ✅<s>12:15 ✓✓</s></div>
+  </div>
+ </div>
+ <svg class="rough" width="1080" height="1080" style="position:absolute;left:0;top:0;pointer-events:none;z-index:3"></svg>
+ <div class="hand rv anno" data-to="q-price" style="left:110px;top:372px;font-size:34px;color:#c43a00;transform:rotate(-4deg);transition-delay:1.6s">голая цена — и тишина</div>
+ <div class="hand rv anno" data-to="q-q" style="left:120px;top:690px;font-size:32px;color:var(--or);transform:rotate(-3deg);transition-delay:1.8s">вопрос вместо цены</div>
+ <div class="hand rv anno" data-to="q-book" style="left:120px;top:920px;font-size:32px;color:var(--or);transform:rotate(-2deg);transition-delay:2s">и вот она — запись!</div>
+</div></div><div class="cap"><b>05 · Разбор переписки (светлый)</b></div></div>
+
+<!-- 6 МЕМ -->
+<div><div class="frame"><div class="s dk">
+ <div style="position:absolute;left:300px;top:-200px;width:520px;height:1400px;background:linear-gradient(180deg,rgba(255,180,80,.26),transparent 70%);filter:blur(30px);transform:rotate(10deg)"></div>
+ <div class="lbl l rv">Пауза</div><div class="lbl r rv">15 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:150px;width:600px"><span class="ln"><span>Когда клиент пишет</span></span><span class="ln"><span class="serif grad" style="font-size:66px;font-weight:600;transition-delay:.12s">«а подешевле?»</span></span></h2>
+ <p class="body rv" style="position:absolute;left:80px;top:330px;width:460px;transition-delay:.35s">Мастер после Пекарни знает, что ответить — и&nbsp;не&nbsp;скидывает цену</p>
+ <div class="glass sc" style="position:absolute;left:640px;top:330px;width:360px;height:330px;padding:22px;transition-delay:.2s">
+  <div style="display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1)"><img src="assets/client.jpg" style="width:38px;height:38px;border-radius:50%;object-fit:cover"><div><div style="font-size:16px;font-weight:600">Анна</div><div class="mono" style="font-size:11px;color:#777">в сети</div></div></div>
+  <div class="rv" style="margin:22px 0 0 auto;background:rgba(255,255,255,.12);border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:18px;width:220px;transition-delay:.6s">Здравствуйте! А&nbsp;можно подешевле? 🥺</div>
+ </div>
+ <img src="assets/mascot.png" class="rv" style="position:absolute;left:250px;bottom:-60px;height:640px;filter:drop-shadow(-12px 0 30px rgba(255,140,0,.35)) drop-shadow(0 30px 40px rgba(0,0,0,.7));transition-delay:.4s">
+ <div class="sc" style="position:absolute;left:600px;top:700px;background:var(--hi);color:#140800;font-weight:800;font-size:26px;padding:12px 24px;border-radius:20px 20px 20px 4px;box-shadow:0 10px 30px rgba(255,130,0,.4);transition-delay:1.1s;--r:-4deg;animation:floaty 4s 2s ease-in-out infinite">нет 😎</div>
+</div></div><div class="cap"><b>06 · Мем в сцене</b></div></div>
+
+<!-- 7 СРАВНЕНИЕ -->
+<div><div class="frame"><div class="s dk">
+ <div class="lbl l rv">До / после</div><div class="lbl r rv">18 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:110px;font-size:52px"><span class="ln"><span>Что меняется за поток</span></span></h2>
+ <div class="glass rv" style="position:absolute;left:80px;right:80px;top:210px;height:290px;padding:36px;opacity:.8">
+  <div class="mono" style="color:#777;margin-bottom:22px">До Пекарни</div>
+  <div style="font-size:28px;line-height:1.75;color:#8a8a8a;font-weight:500"><div><span class="strike">«Сколько стоит?» — и&nbsp;тишина</span></div><div><span class="strike">Запись на&nbsp;неделю</span></div><div><span class="strike">Скидки под конкурентов</span></div></div>
+  <div class="meme round sc" style="right:36px;top:50px;width:190px;height:190px;transition-delay:.9s;filter:grayscale(.4)"><video src="assets/memes/elka.mp4" poster="assets/memes/elka.jpg" autoplay muted loop playsinline style="object-position:50% 45%"></video></div></div>
+ <div class="glass hot rv" style="position:absolute;left:80px;right:80px;top:540px;height:400px;padding:36px;transition-delay:.5s">
+  <div class="mono" style="color:var(--hi);margin-bottom:22px">После</div>
+  <div style="font-size:28px;line-height:1.75;font-weight:600"><div>19% диалогов → запись</div><div>Запись на&nbsp;2 месяца</div><div>Цена <span class="serif grad" style="font-size:36px">выше рынка</span></div></div>
+  <div class="grad" style="position:absolute;right:40px;bottom:24px;font-size:96px;font-weight:700;letter-spacing:-.04em">×2</div>
+  <div class="meme round sc" style="right:36px;top:40px;width:200px;height:200px;transition-delay:1.2s;box-shadow:0 0 0 4px rgba(255,157,0,.5),0 0 40px rgba(255,130,0,.4)"><video src="assets/memes/ded.mp4" poster="assets/memes/ded.jpg" autoplay muted loop playsinline style="object-position:50% 40%"></video></div></div>
+ <div class="sc serif" style="position:absolute;left:500px;top:500px;width:80px;height:80px;border-radius:50%;background:#0a0a0a;border:1px solid #333;display:grid;place-items:center;font-size:36px;color:var(--hi);transition-delay:.4s;z-index:2">vs</div>
+</div></div><div class="cap"><b>07 · Сравнение</b></div></div>
+
+<!-- 8 РАЗДЕЛ -->
+<div><div class="frame"><div class="s lt">
+ <div class="tabs rv" style="position:absolute;left:80px;top:60px"><span class="tab">01 Упаковка</span><span class="tab on">02 Продажи</span><span class="tab">03 Реклама</span><span class="tab">04 Контент</span></div>
+ <div class="mono rv" style="position:absolute;left:80px;top:190px;color:var(--or)">Раздел 02 · 14 слайдов</div>
+ <h2 class="h1" style="position:absolute;left:80px;top:230px;width:700px;font-size:88px"><span class="ln"><span>Продажи</span></span><span class="ln"><span style="transition-delay:.1s;color:#a39a8f">в директе</span></span></h2>
+ <p class="body rv" style="position:absolute;left:80px;top:440px;width:560px;transition-delay:.3s">Как превращать «сколько стоит?» в&nbsp;запись без скидок и&nbsp;давления</p>
+ <div class="push rv" style="left:480px;top:580px;transition-delay:.5s;width:520px"><img src="assets/client.jpg"><div><b>Анна</b><span>Сколько стоит рукав?</span></div><i>сейчас</i></div>
+ <div class="push rv" style="left:400px;top:680px;transition-delay:.8s;width:520px"><span class="ava" style="background:linear-gradient(135deg,#7ad0ff,#3a7bd5)">Д</span><div><b>Дима</b><span>А можно подешевле? 🥺</span></div><i>2 мин</i></div>
+ <div class="push rv" style="left:480px;top:780px;transition-delay:1.1s;width:520px"><span class="ava" style="background:linear-gradient(135deg,#c7a6ff,#7b4fd6)">К</span><div><b>Катя</b><span>Есть окошко на субботу?</span></div><i>5 мин</i></div>
+ <div class="push rv" style="left:400px;top:880px;transition-delay:1.4s;width:520px;background:linear-gradient(160deg,#ffd29a,#ffb35c)"><img src="assets/client.jpg"><div><b>Анна</b><span>Беру! Записывайте 🔥</span></div><i>8 мин</i></div>
+ <div class="meme sc" style="right:90px;top:150px;width:210px;height:373px;rotate:5deg;transition-delay:1.6s"><video src="assets/memes/skolko.mp4" poster="assets/memes/skolko.jpg" autoplay muted loop playsinline style="object-position:50% 50%"></video></div>
+ <div class="card-lt sc" style="position:absolute;right:120px;top:500px;padding:10px 18px;font-size:18px;font-weight:600;z-index:3;rotate:-3deg;transition-delay:1.9s">«сколько?» 👵</div>
+ <div class="prog" style="--p:.5"></div>
+</div></div><div class="cap"><b>08 · Начало раздела (светлый)</b></div></div>
+
+<!-- 9 ПРОГРАММА -->
+<div><div class="frame"><div class="s dk">
+ <div class="glow" style="width:800px;height:800px;right:-360px;bottom:-500px"></div>
+ <div class="lbl l rv">Программа</div><div class="lbl r rv">20 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:120px"><span class="ln"><span>160+ уроков <span class="dim">под твой трек</span></span></span></h2>
+ <p class="body rv" style="position:absolute;left:80px;top:200px;width:920px;transition-delay:.3s">После анкеты методотдел собирает личную программу из&nbsp;четырёх блоков</p>
+ <div style="position:absolute;left:80px;right:80px;top:350px;display:grid;gap:30px">
+  <div class="rv" style="transition-delay:.2s"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="h3" style="font-size:26px">Реклама</span><span class="mono" style="color:var(--hi)">50 уроков</span></div><div class="glass barx" style="height:76px;border-radius:20px;width:100%;background:linear-gradient(90deg,rgba(255,157,0,.55),rgba(230,100,0,.25));border-color:rgba(255,157,0,.5);transition-delay:.3s"></div></div>
+  <div class="rv" style="transition-delay:.35s"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="h3" style="font-size:26px">Контент</span><span class="mono" style="color:#aaa">17 уроков</span></div><div class="glass barx" style="background:rgba(255,255,255,.13);height:76px;border-radius:20px;width:34%;transition-delay:.45s"></div></div>
+  <div class="rv" style="transition-delay:.5s"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="h3" style="font-size:26px">Упаковка</span><span class="mono" style="color:#aaa">17 уроков</span></div><div class="glass barx" style="background:rgba(255,255,255,.13);height:76px;border-radius:20px;width:34%;transition-delay:.6s"></div></div>
+  <div class="rv" style="transition-delay:.65s"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="h3" style="font-size:26px">Продажи</span><span class="mono" style="color:#aaa">9 уроков</span></div><div class="glass barx" style="background:rgba(255,255,255,.13);height:76px;border-radius:20px;width:18%;transition-delay:.75s"></div></div>
+ </div>
+</div></div><div class="cap"><b>09 · Состав программы</b></div></div>
+
+<!-- 10 КЕЙС -->
+<div><div class="frame"><div class="s lt">
+ <div class="lbl l rv">История ученика</div><div class="lbl r rv">22 / 24</div>
+ <div class="sc" style="position:absolute;left:80px;top:120px;width:380px;height:500px;border-radius:190px 190px 28px 28px;background:linear-gradient(180deg,#ffd9a0,#ff9d00 55%,#e66400);overflow:hidden">
+  <img src="assets/karina_cut.png" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:460px;filter:drop-shadow(0 10px 20px rgba(80,30,0,.3))"></div>
+ <div class="card-lt rv" style="position:absolute;left:230px;top:580px;padding:12px 20px;font-size:18px;font-weight:600;transition-delay:.8s;--r:-3deg;animation:floaty 5s 2s ease-in-out infinite">@k_rybka · Петергоф</div>
+ <h2 class="h2" style="position:absolute;left:520px;top:150px"><span class="ln"><span>Карина</span></span></h2>
+ <div class="rv" style="position:absolute;left:520px;top:240px;font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1.05;transition-delay:.2s">150к <span style="color:#c9c1b6">→</span><br><span style="color:var(--or)">300к+</span></div>
+ <div class="mono rv" style="position:absolute;left:524px;top:420px;color:#8f877d;transition-delay:.3s">доход в месяц</div>
+ <div class="meme sc" style="left:520px;top:466px;width:440px;height:183px;rotate:2deg;transition-delay:1s"><video src="assets/memes/gatsby.mp4" poster="assets/memes/gatsby.jpg" autoplay muted loop playsinline style="object-position:50% 50%"></video><span class="mcap">8-й месяц подряд 300к+ 🥂</span></div>
+ <p class="body rv" style="position:absolute;left:80px;top:690px;width:900px;font-size:26px;transition-delay:.45s">Два года держала около 150к: то густо, то пусто. За&nbsp;последние 8&nbsp;месяцев только один месяц ушёл ниже 300к.</p>
+ <div style="position:absolute;left:80px;top:850px;display:flex;gap:14px">
+  <div class="card-lt rv" style="padding:16px 24px;font-size:22px;transition-delay:.6s">чек <b>9к → 13к</b></div>
+  <div class="card-lt rv" style="padding:16px 24px;font-size:22px;transition-delay:.7s">стабильно <b>8 месяцев</b></div></div>
+</div></div><div class="cap"><b>10 · Кейс (светлый)</b> · данные с сайта</div></div>
+
+<!-- 11 ФИНАЛ -->
+<div><div class="frame"><div class="s dk">
+ <div class="beam"></div><div class="glow" style="width:900px;height:900px;right:-300px;top:-400px"></div>
+ <div class="lbl l rv">Следующий шаг</div><div class="lbl r rv">24 / 24</div>
+ <h2 class="h1" style="position:absolute;left:80px;top:140px;width:900px;font-size:68px"><span class="ln"><span>Заполни анкету —</span></span><span class="ln"><span class="dim" style="transition-delay:.1s">разберём твою ситуацию</span></span></h2>
+ <p class="body rv" style="position:absolute;left:80px;top:320px;width:760px;transition-delay:.3s">Менеджер напишет в&nbsp;течение дня и&nbsp;скажет честно, подойдёт ли Пекарня</p>
+ <div class="glass sc" style="position:absolute;left:80px;right:80px;top:440px;height:480px;padding:36px;transition-delay:.2s">
+  <div class="mono" style="color:#aaa;margin-bottom:22px">Анкета предзаписи</div>
+  <div style="border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;font-size:22px;margin-bottom:14px"><span class="typing" style="--w:7.2em">Карина Р.</span><span style="animation:caret 1s steps(1) infinite;color:var(--hi)">|</span></div>
+  <div style="border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;font-size:22px;margin-bottom:14px;color:#666">@ник в телеграме</div>
+  <div style="border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;font-size:22px;margin-bottom:24px;color:#666">инстаграм</div>
+  <div class="rv" style="border-radius:999px;padding:20px;text-align:center;font-weight:700;font-size:22px;color:#1a0a00;background:linear-gradient(90deg,#ffb347,#e66400);box-shadow:0 0 40px rgba(255,130,0,.45);transition-delay:1.4s">Отправить анкету →</div>
+ </div>
+ <div class="mono rv" style="position:absolute;left:80px;bottom:72px;color:var(--hi);transition-delay:.4s">● 40 секунд · ни к&nbsp;чему не обязывает</div>
+</div></div><div class="cap"><b>11 · Финал / призыв</b></div></div>
+
+<!-- 12 ОПРОС -->
+<div><div class="frame"><div class="s dk">
+ <div class="glow" style="width:800px;height:800px;left:-300px;top:-420px;opacity:.6"></div>
+ <div class="lbl l rv">Интерактив · пиши в чат</div><div class="lbl r rv">09 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:120px;width:900px"><span class="ln"><span>Что сейчас с&nbsp;твоей записью?</span></span></h2>
+ <p class="body rv" style="position:absolute;left:80px;top:200px;width:760px;transition-delay:.2s">Напиши в&nbsp;чат цифру — посмотрим, сколько нас таких</p>
+ <div style="position:absolute;left:80px;right:80px;top:300px;display:grid;gap:18px">
+  <div class="glass rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.3s"><div class="barx" style="position:absolute;inset:0;width:46%;background:rgba(255,255,255,.08);transition-delay:1s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb" style="width:130px;height:80px"><video src="assets/memes/kot.mp4" poster="assets/memes/kot.jpg" autoplay muted loop playsinline style="object-position:25% 38%"></video><b style="width:30px;height:30px;font-size:15px">1</b></span><span style="font-size:28px">Пусто, жду клиентов</span><span class="mono" style="margin-left:auto;color:#aaa;font-size:16px"><span class="count" data-from="0" data-to="46">46</span>%</span></div></div>
+  <div class="glass rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.45s"><div class="barx" style="position:absolute;inset:0;width:38%;background:rgba(255,255,255,.08);transition-delay:1.15s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb" style="width:130px;height:80px"><video src="assets/memes/gorilla.mp4" poster="assets/memes/gorilla.jpg" autoplay muted loop playsinline style="object-position:50% 45%"></video><b style="width:30px;height:30px;font-size:15px">2</b></span><span style="font-size:28px">То густо, то пусто</span><span class="mono" style="margin-left:auto;color:#aaa;font-size:16px"><span class="count" data-from="0" data-to="38">38</span>%</span></div></div>
+  <div class="glass hot rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.6s"><div class="barx" style="position:absolute;inset:0;width:16%;background:rgba(255,157,0,.2);transition-delay:1.3s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb hot" style="width:130px;height:80px"><video src="assets/memes/kirpich.mp4" poster="assets/memes/kirpich.jpg" autoplay muted loop playsinline style="object-position:80% 45%"></video><b style="width:30px;height:30px;font-size:15px">3</b></span><span style="font-size:28px">Запись на месяц вперёд</span><span class="mono" style="margin-left:auto;color:var(--hi);font-size:16px"><span class="count" data-from="0" data-to="16">16</span>%</span></div></div>
+  <div class="mono rv" style="color:#666;font-size:12px;transition-delay:1.5s">цифры — пример</div>
+ </div>
+ <div style="position:absolute;left:80px;top:790px;display:flex;gap:16px">
+  <div class="sc" style="font-size:56px;transition-delay:.6s">🫠</div><div class="sc" style="font-size:56px;transition-delay:.7s">😅</div><div class="sc" style="font-size:56px;transition-delay:.8s">🔥</div></div>
+ <div class="emo" style="left:700px;animation-delay:.2s">🔥</div><div class="emo" style="left:780px;animation-delay:1.1s">😂</div><div class="emo" style="left:860px;animation-delay:2s">❤️</div><div class="emo" style="left:740px;animation-delay:2.7s">👍</div><div class="emo" style="left:920px;animation-delay:.7s">🫠</div>
+</div></div><div class="cap"><b>12 · Опрос (интерактив)</b></div></div>
+
+<!-- 13 ЧЕК-ЛИСТ -->
+<div><div class="frame"><div class="s lt">
+ <div class="lbl l rv">Задание на неделю</div><div class="lbl r rv">23 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:120px;width:900px"><span class="ln"><span>Сделай до&nbsp;пятницы</span></span><span class="ln"><span style="color:#a39a8f;transition-delay:.1s">и&nbsp;скинь в&nbsp;чат группы</span></span></h2>
+ <div style="position:absolute;left:80px;right:80px;top:300px;display:grid;gap:16px">
+  <div class="card-lt rv chk" style="transition-delay:.3s;font-size:24px;padding:24px 28px"><i style="transition-delay:1s"></i><span>Обновить шапку профиля по&nbsp;шаблону</span></div>
+  <div class="card-lt rv chk" style="transition-delay:.45s;font-size:24px;padding:24px 28px"><i style="transition-delay:1.4s"></i><span>Записать 3 сторис с&nbsp;процессом работы</span></div>
+  <div class="card-lt rv chk" style="transition-delay:.6s;font-size:24px;padding:24px 28px"><i style="transition-delay:1.8s"></i><span>Ответить по&nbsp;скрипту на&nbsp;5 «сколько стоит?»</span></div>
+  <div class="card-lt rv chk" style="transition-delay:.75s;font-size:24px;padding:24px 28px"><i style="transition-delay:2.2s"></i><span>Посчитать, сколько диалогов стало записью</span></div>
+ </div>
+ <div class="sc" style="position:absolute;left:80px;right:80px;top:740px;padding:26px 30px;display:flex;gap:20px;align-items:center;border-radius:28px;background:#0b0b0b;color:#fff;transition-delay:.3s"><span style="font-size:48px">🏆</span><span style="font-size:24px;line-height:1.35">Первые трое получают разбор профиля от&nbsp;куратора</span></div>
+ <div class="prog" style="--p:.96"></div>
+</div></div><div class="cap"><b>13 · Задание / чек-лист (светлый)</b></div></div>
+
+<!-- 14 МЕМ-РЕАКЦИЯ -->
+<div><div class="frame"><div class="s dk">
+ <div class="glow" style="width:800px;height:800px;right:-300px;bottom:-500px;opacity:.7"></div>
+ <div class="lbl l rv">Мем-пауза</div><div class="lbl r rv">15 / 24</div>
+ <h2 class="h2" style="position:absolute;left:80px;top:110px"><span class="ln"><span>Знакомо?</span></span></h2>
+ <div class="mtpl sc" style="left:80px;right:80px;top:210px;transition-delay:.2s">
+  <div class="top" style="padding:24px 30px;font-size:30px">Когда ответил «15&nbsp;000&nbsp;₽», а&nbsp;клиент прочитал и&nbsp;молчит:</div>
+  <div style="height:518px"><video src="assets/memes/tiho.mp4" poster="assets/memes/tiho.jpg" autoplay muted loop playsinline style="object-position:50% 50%"></video></div></div>
+ <div class="react" style="left:80px;top:900px"><span class="sc" style="transition-delay:.8s">😂<b>128</b></span><span class="sc" style="transition-delay:.95s">💀<b>74</b></span><span class="sc" style="transition-delay:1.1s">🫠<b>41</b></span><span class="sc" style="transition-delay:1.25s">❤️<b>19</b></span></div>
+ <div class="mono rv" style="position:absolute;right:80px;top:916px;color:var(--hi);transition-delay:.4s">● ставь 💀 в&nbsp;чат, если было</div>
+</div></div><div class="cap"><b>14 · Мем-реакция</b></div></div>
+
+</div>
+
+<script>
+/* 1. Типограф: приклеиваем предлоги/союзы/частицы к следующему слову, тире — к предыдущему, числа — к единицам */
+(function(){
+ const SHORT='а|и|в|во|на|не|ни|но|с|со|к|ко|о|об|обо|у|по|за|из|от|до|без|для|при|про|над|под|что|как|это|я|мы|ты|вы|он|она|их|его|её|ли|же|бы|ведь|уже|или|да|то|чем|где|раз';
+ const re1=new RegExp('(?<=^|[\\s«„(—])('+SHORT+')\\s+','gi');
+ const walk=n=>{if(n.nodeType===3){let t=n.nodeValue;t=t.replace(re1,(m,b)=>b+' ').replace(/\s+—/g,' —').replace(/(\d)\s+(?=\d{3}\b)/g,'$1 ').replace(/(\d)\s+(₽|к\b|%|мес|сек|минут|уроков|месяц|недел)/g,'$1 $2');n.nodeValue=t}else if(n.nodeType===1&&!/SCRIPT|STYLE/.test(n.tagName))n.childNodes.forEach(walk)};
+ document.querySelectorAll('.s').forEach(walk);
+})();
+/* 2. Календарь на титуле */
+(function(){const c=document.getElementById('cal');for(let i=0;i<56;i++){const d=document.createElement('div');d.className='cell'+(i<48?' on':'');d.style.cssText='height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);transition-delay:'+(0.6+i*0.035)+'s';if(i>=48)d.style.opacity=.25;c.appendChild(d)}})();
+/* 3. Отрисовка Rough.js */
+function sketch(){document.querySelectorAll('svg.rough').forEach(svg=>{svg.innerHTML='';const rc=rough.svg(svg);const sl=svg.closest('.s');
+ const box=el=>{let x=0,y=0,e=el;while(e&&e!==sl){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight,cx:x+el.offsetWidth/2,cy:y+el.offsetHeight/2}};
+ sl.querySelectorAll('.anno').forEach(n=>{const t=sl.querySelector('#'+n.dataset.to);if(!t)return;const col=getComputedStyle(n).color;const o={stroke:col,strokeWidth:2.4,roughness:1.5};
+  const T=box(t),N=box(n),a=T.w/2+22,b=T.h/2+16;svg.appendChild(rc.ellipse(T.cx,T.cy,a*2,b*2,o));
+  let dx=N.cx-T.cx,dy=N.cy-T.cy;const k=1/Math.sqrt((dx/a)**2+(dy/b)**2);const ex=T.cx+dx*k,ey=T.cy+dy*k;
+  const na=N.w/2+8,nb=N.h/2+4,k2=1/Math.sqrt((dx/na)**2+(dy/nb)**2);const sx=N.cx-dx*k2,sy=N.cy-dy*k2;
+  const mx=(sx+ex)/2+(ey-sy)*.18,my=(sy+ey)/2-(ex-sx)*.18;svg.appendChild(rc.curve([[sx,sy],[mx,my],[ex,ey]],o));
+  const ang=Math.atan2(ey-my,ex-mx),L=16;[0.5,-0.5].forEach(d=>svg.appendChild(rc.line(ex,ey,ex-L*Math.cos(ang+d),ey-L*Math.sin(ang+d),o)));
+ });
+})}
+/* 3b. Прогресс внизу слайда */
+document.querySelectorAll('.s').forEach(sl=>{if(sl.querySelector('.prog'))return;const r=sl.querySelector('.lbl.r');const m=r&&r.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const d=document.createElement('div');d.className='prog';d.style.setProperty('--p',m[1]/m[2]);sl.appendChild(d)});
+/* 4. Счётчики и запуск анимаций */
+const fmt=v=>Math.round(v).toLocaleString('ru-RU').replace(/\s/g,' ');
+function count(fr){fr.querySelectorAll('.count').forEach(el=>{const a=+el.dataset.from,b=+el.dataset.to,t0=performance.now()+300,d=1500;const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-p,3);el.textContent=fmt(a+(b-a)*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function play(f){f.classList.add('in');count(f)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('in'))play(e.target)}),{threshold:.45});
+document.querySelectorAll('.frame').forEach(f=>{io.observe(f);f.addEventListener('click',()=>{f.classList.remove('in');void f.offsetWidth;setTimeout(()=>play(f),60)})});
+document.fonts.ready.then(sketch);
+if(location.hash.includes('static'))document.querySelectorAll('.frame').forEach(f=>f.classList.add('in'));
+</script>
+<script>
+/* масштаб слайдов под ширину рамки — работает в любом браузере (Safari, Chrome, Firefox) */
+(function(){const fit=()=>document.querySelectorAll('.frame').forEach(f=>{const s=f.querySelector('.s');if(s)s.style.transform='scale('+(f.clientWidth/1080)+')'});
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);document.fonts&&document.fonts.ready.then(fit);})();
+</script>
+<script>
+(function(){const m=location.hash.match(/only=(\d+)/);if(!m)return;const fr=[...document.querySelectorAll('.frame')][+m[1]-1];
+document.body.innerHTML='';document.body.style.cssText='margin:0;padding:0;background:#000';fr.style.cssText='width:1080px;height:1080px;border-radius:0;margin:0';document.body.appendChild(fr);fr.querySelector('.s').style.transform='scale(1)';fr.classList.add('in');})();
+</script>
+</body></html>

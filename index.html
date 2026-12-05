@@ -119,7 +119,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 .s{width:1080px!important;height:1080px!important}.frame{aspect-ratio:1/1!important}
 .row.sq{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* === МЕМЫ (v6) === */
+/* === МЕМЫ (v7) === */
 .meme{position:absolute;overflow:hidden;border-radius:22px;background:#111;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);z-index:2}
 .lt .meme{box-shadow:0 24px 50px rgba(60,40,20,.28),0 0 0 1px rgba(0,0,0,.05)}
 .meme video{display:block;width:100%;height:100%;object-fit:cover}
@@ -135,6 +135,10 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 .pthumb video{display:block;width:100%;height:100%;object-fit:cover}
 .pthumb b{position:absolute;left:6px;top:6px;border-radius:8px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:grid;place-items:center;font-weight:700}
 .pthumb.hot b{background:linear-gradient(160deg,#ffb347,#e66400);color:#1a0a00}
+
+/* === v7: анимация дозированно === */
+.still,.still *{transition:none!important}
+.still [style*="floaty"]{animation:none!important}
 </style></head><body>
 <h1 class="page-h" style="margin-bottom:24px">Пекарня · типы слайдов <span style="color:#666;font-weight:600">· 1080×1080</span></h1>
 <div class="row sq">
@@ -159,7 +163,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>01 · Титул</b></div></div>
 
 <!-- 2 ЦИФРА -->
-<div><div class="frame"><div class="s dk">
+<div><div class="frame still"><div class="s dk">
  <div class="glow" style="width:800px;height:800px;right:-300px;top:-420px"></div>
  <div class="lbl l rv">Кейс · Карина, Петергоф</div><div class="lbl r rv">07 / 24</div>
  <div class="h3 rv" style="position:absolute;left:80px;top:130px;color:#bbb">Доход в месяц</div>
@@ -181,7 +185,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>02 · Цифра + график</b></div></div>
 
 <!-- 3 ГЛАВНАЯ МЫСЛЬ -->
-<div><div class="frame"><div class="s lt">
+<div><div class="frame still"><div class="s lt">
  <div class="lbl l rv">Главная мысль</div>
  <img src="assets/lekha.jpg" class="sc" style="position:absolute;right:0;bottom:0;width:600px;height:684px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 22%);mask-composite:intersect;transform-origin:right bottom">
  <div class="sc" style="position:absolute;right:60px;top:690px;background:#0b0b0b;color:#fff;font-size:17px;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.2);transition-delay:.9s;--r:4deg;animation:floaty 5s 2s ease-in-out infinite"><span style="color:var(--hi)">●</span> 9 лет в нише</div>
@@ -205,7 +209,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>04 · Схема-воронка</b> · цифры для примера</div></div>
 
 <!-- 5 ПЕРЕПИСКА -->
-<div><div class="frame"><div class="s lt sketch">
+<div><div class="frame still"><div class="s lt sketch">
  <div class="lbl l rv">Разбор · переписка</div><div class="lbl r rv">14 / 24</div>
  <h2 class="h2" style="position:absolute;left:80px;top:100px;font-size:44px"><span class="ln"><span>Как ответить на «сколько стоит?»</span></span></h2>
  <div class="chat rv" style="left:80px;top:180px;width:920px;height:300px;transition-delay:.1s">
@@ -232,7 +236,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>05 · Разбор переписки (светлый)</b></div></div>
 
 <!-- 6 МЕМ -->
-<div><div class="frame"><div class="s dk">
+<div><div class="frame still"><div class="s dk">
  <div style="position:absolute;left:300px;top:-200px;width:520px;height:1400px;background:linear-gradient(180deg,rgba(255,180,80,.26),transparent 70%);filter:blur(30px);transform:rotate(10deg)"></div>
  <div class="lbl l rv">Пауза</div><div class="lbl r rv">15 / 24</div>
  <h2 class="h2" style="position:absolute;left:80px;top:150px;width:600px"><span class="ln"><span>Когда клиент пишет</span></span><span class="ln"><span class="serif grad" style="font-size:66px;font-weight:600;transition-delay:.12s">«а подешевле?»</span></span></h2>
@@ -262,7 +266,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>07 · Сравнение</b></div></div>
 
 <!-- 8 РАЗДЕЛ -->
-<div><div class="frame"><div class="s lt">
+<div><div class="frame still"><div class="s lt">
  <div class="tabs rv" style="position:absolute;left:80px;top:60px"><span class="tab">01 Упаковка</span><span class="tab on">02 Продажи</span><span class="tab">03 Реклама</span><span class="tab">04 Контент</span></div>
  <div class="mono rv" style="position:absolute;left:80px;top:190px;color:var(--or)">Раздел 02 · 14 слайдов</div>
  <h2 class="h1" style="position:absolute;left:80px;top:230px;width:700px;font-size:88px"><span class="ln"><span>Продажи</span></span><span class="ln"><span style="transition-delay:.1s;color:#a39a8f">в директе</span></span></h2>
@@ -291,7 +295,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>09 · Состав программы</b></div></div>
 
 <!-- 10 КЕЙС -->
-<div><div class="frame"><div class="s lt">
+<div><div class="frame still"><div class="s lt">
  <div class="lbl l rv">История ученика</div><div class="lbl r rv">22 / 24</div>
  <div class="sc" style="position:absolute;left:80px;top:120px;width:380px;height:500px;border-radius:190px 190px 28px 28px;background:linear-gradient(180deg,#ffd9a0,#ff9d00 55%,#e66400);overflow:hidden">
   <img src="assets/karina_cut.png" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:460px;filter:drop-shadow(0 10px 20px rgba(80,30,0,.3))"></div>
@@ -299,7 +303,6 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
  <h2 class="h2" style="position:absolute;left:520px;top:150px"><span class="ln"><span>Карина</span></span></h2>
  <div class="rv" style="position:absolute;left:520px;top:240px;font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1.05;transition-delay:.2s">150к <span style="color:#c9c1b6">→</span><br><span style="color:var(--or)">300к+</span></div>
  <div class="mono rv" style="position:absolute;left:524px;top:420px;color:#8f877d;transition-delay:.3s">доход в месяц</div>
- <div class="meme sc" style="left:520px;top:466px;width:440px;height:183px;rotate:2deg;transition-delay:1s"><video src="assets/memes/gatsby.mp4" poster="assets/memes/gatsby.jpg" autoplay muted loop playsinline style="object-position:50% 50%"></video><span class="mcap">8-й месяц подряд 300к+ 🥂</span></div>
  <p class="body rv" style="position:absolute;left:80px;top:690px;width:900px;font-size:26px;transition-delay:.45s">Два года держала около 150к: то густо, то пусто. За&nbsp;последние 8&nbsp;месяцев только один месяц ушёл ниже 300к.</p>
  <div style="position:absolute;left:80px;top:850px;display:flex;gap:14px">
   <div class="card-lt rv" style="padding:16px 24px;font-size:22px;transition-delay:.6s">чек <b>9к → 13к</b></div>
@@ -323,20 +326,17 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>11 · Финал / призыв</b></div></div>
 
 <!-- 12 ОПРОС -->
-<div><div class="frame"><div class="s dk">
+<div><div class="frame still"><div class="s dk">
  <div class="glow" style="width:800px;height:800px;left:-300px;top:-420px;opacity:.6"></div>
  <div class="lbl l rv">Интерактив · пиши в чат</div><div class="lbl r rv">09 / 24</div>
  <h2 class="h2" style="position:absolute;left:80px;top:120px;width:900px"><span class="ln"><span>Что сейчас с&nbsp;твоей записью?</span></span></h2>
  <p class="body rv" style="position:absolute;left:80px;top:200px;width:760px;transition-delay:.2s">Напиши в&nbsp;чат цифру — посмотрим, сколько нас таких</p>
- <div style="position:absolute;left:80px;right:80px;top:300px;display:grid;gap:18px">
-  <div class="glass rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.3s"><div class="barx" style="position:absolute;inset:0;width:46%;background:rgba(255,255,255,.08);transition-delay:1s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb" style="width:130px;height:80px"><video src="assets/memes/kot.mp4" poster="assets/memes/kot.jpg" autoplay muted loop playsinline style="object-position:25% 38%"></video><b style="width:30px;height:30px;font-size:15px">1</b></span><span style="font-size:28px">Пусто, жду клиентов</span><span class="mono" style="margin-left:auto;color:#aaa;font-size:16px"><span class="count" data-from="0" data-to="46">46</span>%</span></div></div>
-  <div class="glass rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.45s"><div class="barx" style="position:absolute;inset:0;width:38%;background:rgba(255,255,255,.08);transition-delay:1.15s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb" style="width:130px;height:80px"><video src="assets/memes/gorilla.mp4" poster="assets/memes/gorilla.jpg" autoplay muted loop playsinline style="object-position:50% 45%"></video><b style="width:30px;height:30px;font-size:15px">2</b></span><span style="font-size:28px">То густо, то пусто</span><span class="mono" style="margin-left:auto;color:#aaa;font-size:16px"><span class="count" data-from="0" data-to="38">38</span>%</span></div></div>
-  <div class="glass hot rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.6s"><div class="barx" style="position:absolute;inset:0;width:16%;background:rgba(255,157,0,.2);transition-delay:1.3s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb hot" style="width:130px;height:80px"><video src="assets/memes/kirpich.mp4" poster="assets/memes/kirpich.jpg" autoplay muted loop playsinline style="object-position:80% 45%"></video><b style="width:30px;height:30px;font-size:15px">3</b></span><span style="font-size:28px">Запись на месяц вперёд</span><span class="mono" style="margin-left:auto;color:var(--hi);font-size:16px"><span class="count" data-from="0" data-to="16">16</span>%</span></div></div>
+ <div style="position:absolute;left:80px;right:80px;top:300px;display:grid;gap:24px">
+  <div class="glass rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.3s"><div class="barx" style="position:absolute;inset:0;width:46%;background:rgba(255,255,255,.08);transition-delay:1s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb" style="width:200px;height:122px"><video src="assets/memes/kot.mp4" poster="assets/memes/kot.jpg" autoplay muted loop playsinline style="object-position:25% 38%"></video><b style="width:36px;height:36px;font-size:18px">1</b></span><span style="font-size:30px">Пусто, жду клиентов</span><span class="mono" style="margin-left:auto;color:#aaa;font-size:16px"><span class="count" data-from="0" data-to="46">46</span>%</span></div></div>
+  <div class="glass rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.45s"><div class="barx" style="position:absolute;inset:0;width:38%;background:rgba(255,255,255,.08);transition-delay:1.15s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb" style="width:200px;height:122px"><video src="assets/memes/gorilla.mp4" poster="assets/memes/gorilla.jpg" autoplay muted loop playsinline style="object-position:50% 45%"></video><b style="width:36px;height:36px;font-size:18px">2</b></span><span style="font-size:30px">То густо, то пусто</span><span class="mono" style="margin-left:auto;color:#aaa;font-size:16px"><span class="count" data-from="0" data-to="38">38</span>%</span></div></div>
+  <div class="glass hot rv" style="padding:14px 28px 14px 14px;position:relative;overflow:hidden;transition-delay:.6s"><div class="barx" style="position:absolute;inset:0;width:16%;background:rgba(255,157,0,.2);transition-delay:1.3s"></div><div style="position:relative;display:flex;align-items:center;gap:20px"><span class="pthumb hot" style="width:200px;height:122px"><video src="assets/memes/kirpich.mp4" poster="assets/memes/kirpich.jpg" autoplay muted loop playsinline style="object-position:80% 45%"></video><b style="width:36px;height:36px;font-size:18px">3</b></span><span style="font-size:30px">Запись на месяц вперёд</span><span class="mono" style="margin-left:auto;color:var(--hi);font-size:16px"><span class="count" data-from="0" data-to="16">16</span>%</span></div></div>
   <div class="mono rv" style="color:#666;font-size:12px;transition-delay:1.5s">цифры — пример</div>
  </div>
- <div style="position:absolute;left:80px;top:790px;display:flex;gap:16px">
-  <div class="sc" style="font-size:56px;transition-delay:.6s">🫠</div><div class="sc" style="font-size:56px;transition-delay:.7s">😅</div><div class="sc" style="font-size:56px;transition-delay:.8s">🔥</div></div>
- <div class="emo" style="left:700px;animation-delay:.2s">🔥</div><div class="emo" style="left:780px;animation-delay:1.1s">😂</div><div class="emo" style="left:860px;animation-delay:2s">❤️</div><div class="emo" style="left:740px;animation-delay:2.7s">👍</div><div class="emo" style="left:920px;animation-delay:.7s">🫠</div>
 </div></div><div class="cap"><b>12 · Опрос (интерактив)</b></div></div>
 
 <!-- 13 ЧЕК-ЛИСТ -->
@@ -354,7 +354,7 @@ h2.sec{font-size:22px;color:#fff;font-weight:800;margin:44px 0 14px}
 </div></div><div class="cap"><b>13 · Задание / чек-лист (светлый)</b></div></div>
 
 <!-- 14 МЕМ-РЕАКЦИЯ -->
-<div><div class="frame"><div class="s dk">
+<div><div class="frame still"><div class="s dk">
  <div class="glow" style="width:800px;height:800px;right:-300px;bottom:-500px;opacity:.7"></div>
  <div class="lbl l rv">Мем-пауза</div><div class="lbl r rv">15 / 24</div>
  <h2 class="h2" style="position:absolute;left:80px;top:110px"><span class="ln"><span>Знакомо?</span></span></h2>
@@ -393,10 +393,11 @@ document.querySelectorAll('.s').forEach(sl=>{if(sl.querySelector('.prog'))return
 /* 4. Счётчики и запуск анимаций */
 const fmt=v=>Math.round(v).toLocaleString('ru-RU').replace(/\s/g,' ');
 function count(fr){fr.querySelectorAll('.count').forEach(el=>{const a=+el.dataset.from,b=+el.dataset.to,t0=performance.now()+300,d=1500;const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-p,3);el.textContent=fmt(a+(b-a)*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-function play(f){f.classList.add('in');count(f)}
+function play(f){f.classList.add('in');if(!f.classList.contains('still'))count(f)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('in'))play(e.target)}),{threshold:.45});
-document.querySelectorAll('.frame').forEach(f=>{io.observe(f);f.addEventListener('click',()=>{f.classList.remove('in');void f.offsetWidth;setTimeout(()=>play(f),60)})});
+document.querySelectorAll('.frame').forEach(f=>{io.observe(f);f.addEventListener('click',()=>{if(f.classList.contains('still'))return;f.classList.remove('in');void f.offsetWidth;setTimeout(()=>play(f),60)})});
 document.fonts.ready.then(sketch);
+document.querySelectorAll('.frame.still').forEach(f=>f.classList.add('in'));
 if(location.hash.includes('static'))document.querySelectorAll('.frame').forEach(f=>f.classList.add('in'));
 </script>
 <script>
